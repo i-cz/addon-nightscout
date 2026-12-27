@@ -1,6 +1,10 @@
 {
   "ignorePatterns": [
     { "pattern": "^https://www\\.buymeacoffee\\.com/" },
-    { "pattern": "^https://www\\.gnu\\.org/" }
-  ]
+    { "pattern": "^https://www\\.gnu\\.org/" },
+    { "pattern": "^https://img\\.shields\\.io/" }
+  ],
+  "timeout": "20s",
+  "retryOn429": true,
+  "retryCount": 3
 }
