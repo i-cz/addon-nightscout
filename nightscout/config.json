@@ -4,7 +4,7 @@
   "slug": "nightscout",
   "description": "Nightscout acts as a web-based CGM (Continuous Glucose Montinor) to allow multiple caregivers to remotely view a patients glucose data in realtime.",
   "url": "https://github.com/marciogranzotto/addon-nightscout",
-  "arch": ["aarch64", "amd64"],
+  "arch": ["aarch64"],
   "webui": "[PROTO:ssl]://[HOST]:[PORT:5423]",
   "startup": "services",
   "init": "false",
@@ -27,6 +27,7 @@
     "mongodb_uri": "mongodb://127.0.0.1:27017/admin",
     "auth_default_roles": "readable",
     "theme": "colors",
+    "display_units": "mmol",
     "import_config_url": "",
     "connect_source": "dexcomshare",
     "connect_link_up_username": "",
@@ -82,6 +83,7 @@
     "connect_share_region": "str",
     "auth_default_roles": "list(admin|denied|status-only|readable|careportal|devicestatus-upload|activity)?",
     "theme": "list(default|colors|colorblindfriendly)",
+    "display_units": "list(mmol|mg/dl)?",
     "import_config_url": "str?",
     "plugins": ["str"]
   }
