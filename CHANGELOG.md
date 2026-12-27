@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v15.0.9-custom+1
+- Update Nightscout from 15.0.2 to 15.0.9
+- Node.js 22 instead of 14 (Nightscout 15.0.9 requires Node.js 20 or newer)
+- Dependencies installed with `npm ci` from the upstream lockfile at build
+  time; no more `npm install` at every start
+- New option `display_units` (`mmol` or `mg/dl`); default display units are
+  mmol/L (`DISPLAY_UNITS=mmol` in the image)
+
 ## v15.0.2-custom+1
 - Customized build with support for Glooko and LibreLinkUp
 

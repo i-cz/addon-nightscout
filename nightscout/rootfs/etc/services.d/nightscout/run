@@ -81,6 +81,14 @@ done
 bashio::log.info "Enable plugins: ${joined}"
 export ENABLE="${joined}"
 
+# Display units (mmol or mg/dl); without the option the image default
+# DISPLAY_UNITS=mmol from the Dockerfile applies
+if bashio::config.has_value 'display_units'; then
+    readonly display_units=$(bashio::config 'display_units')
+    export DISPLAY_UNITS="${display_units}"
+fi
+bashio::log.info "Display units: ${DISPLAY_UNITS}"
+
 # Theme
 if bashio::config.has_value 'theme'; then
     readonly theme=$(bashio::config 'theme')
@@ -97,8 +105,6 @@ fi
 
 # Change current working directory
 cd /opt/app || bashio::exit.nok 'Failed changing working directory'
-
-npm install
 
 # Run Nightscout server
 exec node server.js

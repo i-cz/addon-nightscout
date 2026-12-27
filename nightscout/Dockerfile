@@ -10,7 +10,7 @@ COPY . /opt
 WORKDIR /opt/app
 
 ARG BUILD_ARCH=amd64
-ARG NIGHTSCOUT_VERSION=15.0.2
+ARG NIGHTSCOUT_VERSION=15.0.9
 # hadolint ignore=DL3008
 RUN \
     URL="http://archive.ubuntu.com/ubuntu/" \
@@ -23,15 +23,14 @@ RUN \
     && echo "deb ${URL} bionic main" \
         > /etc/apt/sources.list.d/bionic-main.list \
     \
-    && curl -sL "https://deb.nodesource.com/setup_14.x" | bash - \
+    && curl -fsSL "https://deb.nodesource.com/setup_22.x" | bash - \
     && apt-get update \
     && apt-get install -y --no-install-recommends \
         mongodb-server \
         nodejs \
         git \
-        webpack \
         build-essential \
-        python2.7 \
+        python3 \
         nginx \
         libnginx-mod-http-lua \
     && apt-get clean \
@@ -39,12 +38,12 @@ RUN \
     \
     && git clone --depth 1 --branch ${NIGHTSCOUT_VERSION} https://github.com/nightscout/cgm-remote-monitor.git /opt/app \
     \
-    && npm install \
-    && npm run postinstall \
-    && npm run env \
-    && npm audit fix
+    && npm ci --cache /tmp/empty-cache --omit=optional --force \
+    && rm -rf /tmp/empty-cache
 
-RUN npm install jsdom@21.1.1
+# Default display units for Nightscout (mmol/L); the add-on option
+# display_units overrides it at start
+ENV DISPLAY_UNITS=mmol
 
 VOLUME ["/data/db"]
 

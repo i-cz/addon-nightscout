@@ -90,6 +90,14 @@ Which default theme nightscout should use.
 The available themes are `default`, `color` and `colorblinfriendly`
 You can check more details on [Nightscout's docs][themes-docs]
 
+### Option: `display_units`
+
+Possible values: `mmol` (default) or `mg/dl`.
+
+Sets the `DISPLAY_UNITS` environment variable, the units Nightscout shows
+glucose values in. When the option is left out, the image default `mmol`
+(mmol/L) is used.
+
 ### Option: `import_config_url`
 
 If you want to change any other settings that are not exposed on the add-on, you can link a settings json from an URL, such as a gist.
