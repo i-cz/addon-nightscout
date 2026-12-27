@@ -9,7 +9,7 @@ RUN mkdir -p /opt/app
 COPY . /opt
 WORKDIR /opt/app
 
-ARG BUILD_ARCH=amd64
+ARG BUILD_ARCH=aarch64
 ARG NIGHTSCOUT_VERSION=15.0.9
 # hadolint ignore=DL3008
 RUN \

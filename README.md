@@ -78,7 +78,7 @@ Version 3, 29 June 2007
 
 [aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 
-[amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
+[amd64-shield]: https://img.shields.io/badge/amd64-no-red.svg
 
 [anchore-shield]: https://anchore.io/service/badges/image/67d1185473090e99d5ac5e1bb4d1aa2295117a9bd3d7abbf8cd8a71e331c8388
 
