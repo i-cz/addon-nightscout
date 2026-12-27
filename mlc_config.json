@@ -1,0 +1,6 @@
+{
+  "ignorePatterns": [
+    { "pattern": "^https://www\\.buymeacoffee\\.com/" },
+    { "pattern": "^https://www\\.gnu\\.org/" }
+  ]
+}
